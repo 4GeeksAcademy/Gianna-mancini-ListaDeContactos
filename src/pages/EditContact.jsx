@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 
-const Agenda_slug = "Gianna" 
+const Agenda_slug = "Gianna"  
 
 export const EditContact = () => {
     const [params] = useSearchParams()
     const contactId = params.get("contact_id")
+    const navigate = useNavigate(); 
     const [updateContactFormData, setUpdateContactFormData] = useState({
         name: params.get("name"),
         phone: params.get("phone"),
@@ -89,7 +90,7 @@ export const EditContact = () => {
                     <label className="form-label fw-semibold">Address</label>
                     <input
                         type="text"
-                        className="form-control"
+                        className="form-control" 
                         placeholder="Enter address"
                         value={updateContactFormData.address}
                         onChange={(e) => setUpdateContactFormData(previousData => ({ ...previousData, address: e.target.value }))}

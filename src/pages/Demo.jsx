@@ -5,7 +5,7 @@ export const Demo = () => {
   const { store, dispatch } = useGlobalReducer()
 
   return (
-    <div className="container">
+    <div className="container"> 
       <ul className="list-group">
     
         {store && store.todos?.map((item) => {

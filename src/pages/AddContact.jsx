@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const initialData = {
-    name: '',
+    name: '', 
     email: '',
     phone: '',
     address: '' 
@@ -12,6 +12,7 @@ const Agenda_slug = "Gianna"
 
 export const AddContact = () => {
     const [createContactFormData, setcreateContactFormData] = useState(initialData)
+    const navigate = useNavigate();
 
     console.log("createContactFormData", createContactFormData)
 
@@ -31,6 +32,10 @@ export const AddContact = () => {
         const data = await response.json()
 
         console.log("data >>>> ", data)
+
+        if (response.ok) {
+            navigate("/");
+        }
     }
 
     const verifyAgenda = async () => {

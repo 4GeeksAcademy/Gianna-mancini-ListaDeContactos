@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-const Agenda_slug = "Gianna"
-
+const Agenda_slug = "Gianna" 
+ 
 const ConfirmRemoveModal = ({ show, onCancel, onConfirm}) => {
 	if (!show) return null;
 	return (
@@ -126,6 +126,6 @@ export const Home = () => {
         ? <div>Loading contacts...</div>
         : <Contacts contacts={contacts} onEdit={handleEdit} onDelete={handleRemoveRequest} />
       }
-    </div>
+    </div> 
   );
 }
